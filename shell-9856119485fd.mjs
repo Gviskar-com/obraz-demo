@@ -1,4 +1,4 @@
-import {KEY,seed,commit,read,exportText,validate,validateImages} from './state-2f2caff06cd9.mjs';
+import {KEY,seed,commit,read,exportText,validate,validateImages} from './state-9856119485fd.mjs';
 const $=s=>document.querySelector(s);let pending=null,timer,saveTimer,portrait=false;
 function notice(text,error=false){$('#notice').textContent=text;$('#notice').setAttribute('role',error?'alert':'status');clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',7000)}
 const act=fn=>async()=>{try{await fn()}catch(e){notice(e.message,true)}};
