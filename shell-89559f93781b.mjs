@@ -1,4 +1,4 @@
-import {KEY,seed,commit,read,exportText,validate} from './state-651cfba220b2.mjs';
+import {KEY,seed,commit,read,exportText,validate} from './state-89559f93781b.mjs';
 const $=s=>document.querySelector(s);let pending=null,timer,saveTimer,portrait=false;
 function notice(text,error=false){$('#notice').textContent=text;$('#notice').setAttribute('role',error?'alert':'status');clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',7000)}
 const act=fn=>async()=>{try{await fn()}catch(e){notice(e.message,true)}};
@@ -13,4 +13,4 @@ function replace(d,title){pending=d;$('#replaceTitle').textContent=title;$('#rep
 $('#reset').onclick=()=>replace(seed(),'Сбросить демо?');$('#cancelReplace').onclick=()=>{pending=null;$('#replaceDialog').close()};$('#applyReplace').onclick=act(()=>{if(!pending)return;commit(pending);pending=null;$('#replaceDialog').close();$('#admin').src=url('#admin','/costumes');show('/');notice('Наполнение обновлено')});
 $('#import').onclick=()=>$('#importFile').click();$('#importFile').onchange=act(async()=>{const f=$('#importFile').files[0];$('#importFile').value='';if(!f)return;if(f.size>12*1024*1024)throw Error('Файл должен быть не больше 12 МБ');let data;try{data=JSON.parse(await f.text())}catch{throw Error('Не удалось прочитать JSON-файл')}replace(validate(data),'Импортировать наполнение?')});
 window.addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.source===$('#admin').contentWindow&&e.data?.type==='obraz-demo-saved'){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{show(e.data.path?.includes('/settings')?'/':'/look-builder');$('#sync').textContent='Сохранено в браузере · Киоск обновлён'},250)}if(e.data?.type==='obraz-demo-open'&&[$('#admin').contentWindow,$('#kiosk').contentWindow].includes(e.source)){if(e.data.panel==='kiosk')show('/');else{if(!$('#adminPanel').classList.contains('expanded'))document.querySelector('[data-expand="adminPanel"]').click()}}});
-window.addEventListener('storage',e=>{if(e.key===KEY){$('#admin').src=url('#admin','/costumes');show('/')}});fit();
+window.addEventListener('storage',e=>{if(e.key===KEY)$('#sync').textContent='Наполнение обновлено в браузере'});fit();
